@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Surprise ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        overflow: hidden;
+      }
+
+      .page {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        max-width: 560px;
+        width: 92%;
+        animation: fade 1s ease;
+      }
+      .active {
+        display: block;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+      p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        background: #fff;
+        color: #ff4d6d;
+        font-weight: bold;
+        cursor: pointer;
+        margin: 6px;
+        transition: 0.3s;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      }
+      button:hover {
+        transform: scale(1.08);
+      }
+
+      /* ===== IMPROVED GALLERY ===== */
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2-2 layout */
+        gap: 12px;
+        justify-items: center;
+        align-items: center;
+        margin-top: 10px;
+      }
+
+      .gallery img {
+        width: 90%; /* leave space around image */
+        height: 200px;
+        border-radius: 16px;
+        object-fit: contain; /* no crop */
+        object-position: center;
+        background: #ffffff20; /* soft card look */
+        padding: 10px; /* space so face not cut */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      .gallery img:hover {
+        transform: scale(1.08);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Center last image if odd count */
+      .gallery img:last-child:nth-child(odd) {
+        grid-column: span 2;
+        height: 240px;
+      }
+
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 20px;
+        animation: float 4s linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh);
+          opacity: 0;
+        }
+      }
+
+      /* ===== MOBILE OPTIMIZATION ===== */
+      @media (max-width: 500px) {
+        h1 {
+          font-size: 1.8rem;
+        }
+        .gallery {
+          grid-template-columns: 1fr; /* one column on mobile */
+        }
+        .gallery img {
+          height: 220px; /* even bigger on mobile */
+        }
+      }
+      /* ===== PROFESSIONAL ANIMATIONS ===== */
+
+      /* smooth page transition */
+      .page {
+        transition: all 0.5s ease;
+      }
+
+      /* button glow animation */
+      button {
+        position: relative;
+        overflow: hidden;
+      }
+      button::after {
+        content: "";
+        position: absolute;
+        width: 0%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.4);
+        top: 0;
+        left: 0;
+        transition: 0.4s;
+      }
+      button:hover::after {
+        width: 100%;
+      }
+
+      /* cute pulse effect */
+      .pulse {
+        animation: pulse 1.5s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* emoji floating */
+      .floating-emoji {
+        position: absolute;
+        animation: floatUp 5s linear infinite;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh);
+          opacity: 0;
+        }
+      }
+      /* ===== IMAGE COMPLIMENT CARDS ===== */
+      .card {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        padding: 10px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: scale(1.06) rotate(-1deg);
+      }
+
+      .card p {
+        font-size: 0.95rem;
+        margin-top: 8px;
+        color: #fff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="confetti"></canvas>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+      <h1>🎂 Happy Birthday</h1>
+      <p>Tap for your surprise ❤️</p>
+      <button
+        onclick="
+          go(2);
+          startConfetti();
+        "
+      >
+        Celebrate 🎉
+      </button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+      <h1>💖 My Baby</h1>
+      <!-- <p>You are the most beautiful part of my life ✨
+  </p> -->
+      <p>
+        My baby ❤️ You mean so much to me, more than I can ever properly
+        explain. The way you care, the way you understand me without even
+        trying, and the way you make everything feel lighter… it all stays with
+        me. Having you in my life just feels right, like a calm place I can
+        always come back to. I don’t say it enough, but you’re really important
+        to me, and I’m grateful for you in ways words can’t fully express 💫
+      </p>
+      <button onclick="go(3)">Next ➡️</button>
+    </div>
+
+    <!-- PAGE 3 (PHOTO GALLERY) -->
+    <div class="page" id="page3">
+      <h1>📸 My cutu baby 💖</h1>
+      <div class="gallery">
+        <img src="img1.jpeg" alt="" />
+        <img src="img2.jpeg" alt="" />
+        <img src="img3.jpeg" alt="" />
+        <img src="img4.jpeg" alt="" />
+      </div>
+      <p style="margin-top: 12px">Love you so much ❤️</p>
+      <button onclick="go(4)">Next ➡️</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page4">
+      <h1>🌹 Special Message</h1>
+      <p>
+        I am so lucky to have you 💕<br />
+        You make my life complete 😘 <br />
+        Love you my baby shona babu guchupuchu ❤️ <br />
+        cutu cutie sweety mera laddoo chiku puchki 😘 <br />
+        my cutiepie my everything 💖 <br />
+        love u my naughty baby 😘
+      </p>
+      <button onclick="go(6)">Next ➡️</button>
+    </div>
+
+    <!-- NEW PAGE (MY BABY BIRTHDAY - FIXED) -->
+<div class="page" id="page6">
+  <h1 class="pulse">🎂 My Baby Birthday 🧸💖</h1>
+
+  <div class="gallery">
+    <div class="card">
+      <img src="img7.jpeg" alt="" />
+      <p>Yeh smile 😍 meri life ka best part hai 💖</p>
+    </div>
+
+    <div class="card">
+      <img src="img8.jpeg" alt="" />
+      <p>meri cutu baby 🧸💞 bilkul teddy jaisi</p>
+    </div>
+  </div> <!-- ✅ THIS WAS MISSING -->
+
+  <p style="margin-top: 10px">
+    Har pic me aap bas aur bhi zyada pyari lagti ho 💖🧸
+  </p>
+
+  <div style="font-size: 28px">🧸💖✨💕😘</div>
+
+  <button onclick="go(7)">Next ➡️</button>
+</div>
+
+    <!-- PAGE 5 FINAL -->
+    <div class="page" id="page7">
+      <h1>🎁 Final Surprise</h1>
+
+      <div class="gallery">
+        <img src="img5.jpeg" alt="" />
+        <img src="img6.jpeg" alt="" />
+      </div>
+
+      <p style="margin-top: 12px">I love you forever ❤️ Happy Birthday Baby Enjoy🎂</p>
+      <button onclick="go(1)">Restart 🔄</button>
+    </div>
+
+    <script>
+      function go(n) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById("page" + n).classList.add("active");
+      }
+
+      // CONFETTI
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resize() {
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+      }
+      resize();
+      window.onresize = resize;
+
+      function particle() {
+        return {
+          x: Math.random() * canvas.width,
+          y: -10,
+          size: Math.random() * 6 + 2,
+          speed: Math.random() * 3 + 2,
+          color: `hsl(${Math.random() * 360},100%,70%)`,
+        };
+      }
+
+      function startConfetti() {
+        particles = [];
+        for (let i = 0; i < 120; i++) particles.push(particle());
+        animate();
+        hearts();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+          p.y += p.speed;
+          if (p.y > canvas.height) p.y = 0;
+        });
+        requestAnimationFrame(animate);
+      }
+
+      // FLOATING HEARTS
+      function hearts() {
+        setInterval(() => {
+          const h = document.createElement("div");
+          h.className = "heart";
+
+          const emojis = ["❤️", "💖", "💕", "💞", "🧸", "✨", "😘"];
+          h.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+          h.style.left = Math.random() * 100 + "vw";
+          h.style.fontSize = Math.random() * 25 + 15 + "px";
+
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 4000);
+        }, 250);
+      }
+    </script>
+  </body>
+</html>
